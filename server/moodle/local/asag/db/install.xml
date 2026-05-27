@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/asag/db" VERSION="2025102200" COMMENT="XMLDB file for local_asag"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_asag_course" COMMENT="ASAG course sync metadata">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="externalcourseid" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="syncstatus" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="new"/>
+        <FIELD NAME="lastsyncstatus" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="never"/>
+        <FIELD NAME="lastsyncedat" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="laststatusjson" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="lasterror" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="courseid_uix" UNIQUE="true" FIELDS="courseid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_asag_material" COMMENT="ASAG local material uploads">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="externalmaterialid" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="filename" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="mimetype" TYPE="char" LENGTH="100" NOTNULL="false"/>
+        <FIELD NAME="source_type" TYPE="char" LENGTH="50" NOTNULL="true" DEFAULT="manual"/>
+        <FIELD NAME="priorityvalue" TYPE="number" LENGTH="10" DECIMALS="4" NOTNULL="true" DEFAULT="1.0000"/>
+        <FIELD NAME="isprimary" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="startpage" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="endpage" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="exclude_title_patterns_json" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="fileitemid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="checksumsha1" TYPE="char" LENGTH="40" NOTNULL="false"/>
+        <FIELD NAME="syncstatus" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="draft"/>
+        <FIELD NAME="remotejson" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="lasterror" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="course_external_uix" UNIQUE="true" FIELDS="courseid, externalmaterialid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_asag_qcard" COMMENT="ASAG teacher cards for essay questions">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="quizid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="questionid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="externalquestionid" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="questiontype" TYPE="char" LENGTH="50" NOTNULL="true" DEFAULT="definition"/>
+        <FIELD NAME="referenceanswer" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="maxscore" TYPE="number" LENGTH="10" DECIMALS="4" NOTNULL="true" DEFAULT="1.0000"/>
+        <FIELD NAME="sourcescopejson" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="syncstatus" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="draft"/>
+        <FIELD NAME="remotejson" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="lasterror" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="questionid_uix" UNIQUE="true" FIELDS="questionid"/>
+        <INDEX NAME="quizid_ix" UNIQUE="false" FIELDS="quizid"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_asag_attempt_result" COMMENT="ASAG results for Moodle quiz attempts">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="quizid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="attemptid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="questionid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="externalattemptid" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="studentid" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="submissionid" TYPE="char" LENGTH="255" NOTNULL="false"/>
+        <FIELD NAME="questionversionid" TYPE="char" LENGTH="255" NOTNULL="false"/>
+        <FIELD NAME="kbversionid" TYPE="char" LENGTH="255" NOTNULL="false"/>
+        <FIELD NAME="score" TYPE="number" LENGTH="10" DECIMALS="5" NOTNULL="false"/>
+        <FIELD NAME="maxscore" TYPE="number" LENGTH="10" DECIMALS="5" NOTNULL="false"/>
+        <FIELD NAME="rawscore" TYPE="number" LENGTH="10" DECIMALS="5" NOTNULL="false"/>
+        <FIELD NAME="feedback" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="llmcomment" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="resultjson" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="scorerversion" TYPE="char" LENGTH="255" NOTNULL="false"/>
+        <FIELD NAME="responsejson" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="syncstatus" TYPE="char" LENGTH="50" NOTNULL="true" DEFAULT="draft"/>
+        <FIELD NAME="lasterror" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="confirmed" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="confirmedscore" TYPE="number" LENGTH="10" DECIMALS="5" NOTNULL="false"/>
+        <FIELD NAME="teachercomment" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timeconfirmed" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="attemptquestion_ix" UNIQUE="false" FIELDS="attemptid, questionid"/>
+        <INDEX NAME="quiz_ix" UNIQUE="false" FIELDS="quizid"/>
+        <INDEX NAME="question_ix" UNIQUE="false" FIELDS="questionid"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
